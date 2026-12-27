@@ -11,12 +11,19 @@ A small archive of low-level C/CMake experiments created while exploring simulat
 
 ## Build
 
-The repository uses CMake. Individual subprojects may have different historical requirements.
+Use CMake 4.0.2 or newer, a C++26 compiler such as GCC 15 or Clang 20, and Boost.Filesystem.
+The vstd submodule supplies the `vstd::headers` target and checks compiler support.
 
 ```bash
-cmake -S . -B build
-cmake --build build
+git submodule update --init --recursive
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target cneuro clife
+./build/cneuro/cneuro
 ```
+
+To use a sibling checkout, configure with `-DVSTD_SOURCE_DIR=../vstd` from the repository root.
+
+The archived `cevolution.cpp` contains Java syntax and does not use vstd. Build the targets above individually until that source is ported to C++.
 
 ## Status
 
